@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://whynotgit2025.github.io/Tennis4DWM/"><img src="docs/links/project.svg" alt="Project page" height="29"></a>
-  <a title="Paper coming soon"><img src="docs/links/paper.svg" alt="Paper · Coming soon" height="29"></a>
+  <a id="paper" name="paper"><img src="docs/links/paper.svg" alt="Paper · Coming soon" height="29"></a>
   <a href="https://github.com/WhynotGit2025/Tennis4DWM"><img src="docs/links/code.svg" alt="Code · GitHub" height="29"></a>
   <a href="mailto:meiyifan@stu.xmu.edu.cn"><img src="docs/links/email.svg" alt="Email meiyifan@stu.xmu.edu.cn" height="29"></a>
 </p>
