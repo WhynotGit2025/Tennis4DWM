@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tennis 4D · Monocular 4D Reconstruction for Tennis</title>
+<meta name="description" content="Reconstruct a tennis rally from one match video. Explore synchronized replays, ball trajectories and camera angles with Tennis 4D.">
+<meta name="theme-color" content="#fafbfd">
+<meta property="og:title" content="Tennis 4D">
+<meta property="og:description" content="One camera. Every angle. Monocular 4D reconstruction for tennis.">
+<meta property="og:image" content="https://whynotgit2025.github.io/Tennis4DWM/media/orbit-still.webp">
+<link rel="canonical" href="https://whynotgit2025.github.io/Tennis4DWM/">
+<style>
+:root{--ink:#13171f;--muted:#545e6f;--blue:#0463cd;--fog:#fafbfd;--hair:#dce1e8;--page:min(1120px,90vw);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:white;scroll-behavior:smooth;scroll-padding-top:70px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--blue)}
+a:focus-visible,label:has(input:focus-visible){outline:3px solid #1679eb;outline-offset:5px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+header{position:sticky;z-index:4;top:0;background:rgba(250,251,253,.91);border-bottom:1px solid #1e2e4715;backdrop-filter:saturate(160%) blur(20px);-webkit-backdrop-filter:saturate(160%) blur(20px)}
+nav,.line,.films,.links,.views,.brand,.control,.foot,.tabs,.switch{display:flex;align-items:center}
+nav,.line,.foot{width:var(--page);margin:auto;justify-content:space-between}
+nav{height:62px;font-weight:500;font-size:14px;letter-spacing:-.015em;gap:30px}
+.brand{margin-right:auto;gap:9px;font-size:22px;font-weight:680;letter-spacing:-1px}
+.brand svg{width:37px;height:28px}
+.gh{display:inline-flex;gap:7px;align-items:center}
+.gh svg{height:17px;width:17px}
+.hero{text-align:center;background:var(--fog);padding:clamp(44px,4.25vw,76px) 0 0;overflow:hidden}
+h1,h2{font-weight:670;line-height:1.06;letter-spacing:-.058em;text-wrap:balance}
+h1{font-size:clamp(68px,7.6vw,113px)}
+h1 span,.data strong{color:#075fe9;background:linear-gradient(120deg,#0a91f7 4%,#1457de 81%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:clamp(20px,2.02vw,30px);line-height:1.3;letter-spacing:-.035em;font-weight:500;color:#394252;margin:15px auto 0;max-width:92%;text-wrap:balance}
+.links{justify-content:center;margin:27px 16px 0;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;overflow:hidden;border-radius:6px;background:#303843;text-decoration:none;color:white;align-items:center;font-size:11px;line-height:32px;letter-spacing:.09em;text-transform:uppercase;font-weight:550;white-space:nowrap}
+.badge span{padding:0 12px}
+.badge b{padding:0 14px;font-weight:700;background:#435b78}
+.badge.paper b{background:#ffb622;color:#332000}
+.badge.contact b{background:#0765c9;font-size:13px;font-weight:530;letter-spacing:.005em;text-transform:none}
+a.badge{transition:transform .22s,box-shadow .22s}
+a.badge:hover{color:white;transform:translateY(-2px);box-shadow:0 5px 14px #12284b20}
+.stage{position:relative;width:min(1190px,100%);margin:0 auto;background:var(--fog)}
+.stage img{width:100%;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 93%,transparent),linear-gradient(#000 83%,transparent 100%);mask-composite:intersect}
+.stage .still{position:absolute;inset:0;z-index:0}
+.stage .moving{position:relative;z-index:1}
+.control{justify-content:center;gap:8px;font-weight:500;font-size:13px;color:#3f4a5a;position:absolute;right:5%;bottom:6%;border:1px solid #0001;border-radius:21px;z-index:2;padding:6px 12px;cursor:pointer;background:#ffffffde}
+.control input,.tabs input{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.control i{display:block;width:26px;height:16px;background:#8a93a2;border-radius:10px;transition:background .25s}
+.control i:before{width:12px;height:12px;display:block;content:"";background:white;border-radius:50%;margin:2px;transition:transform .25s}
+.control input:checked+i{background:#146dec}
+.control input:checked+i:before{transform:translateX(10px)}
+body:has(#motion:not(:checked)) .moving{visibility:hidden}
+.films{justify-content:center;gap:20px;color:var(--blue);font-size:16px;letter-spacing:-.015em;font-weight:510;padding:10px 0 52px}
+.films a{display:inline-flex;align-items:center;gap:7px}
+.films svg{width:19px}
+.films a+a{border-left:1px solid var(--hair);padding-left:20px}
+.films a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.showcase,.results{padding:clamp(66px,7.2vw,108px) 0}
+h2{font-size:clamp(37px,4.4vw,64px);font-weight:650;letter-spacing:-.047em}
+.line{align-items:end;gap:24px;flex-wrap:wrap}
+.copy{font-size:clamp(16px,1.35vw,20px);max-width:660px;letter-spacing:-.017em;color:var(--muted);margin-top:15px;text-wrap:pretty}
+.tabs{background:#eceff3;border-radius:40px;padding:4px;white-space:nowrap;gap:2px;flex-shrink:0}
+.tabs label{cursor:pointer;position:relative;display:block;font-size:14px;font-weight:550;letter-spacing:-.015em;color:#505a6b}
+.tabs span{display:block;padding:8px 20px;border-radius:30px;transition:background .25s,box-shadow .25s}
+.tabs input:checked+span{background:white;color:#171a1f;box-shadow:0 1px 5px #131b2a22}
+.views{width:var(--page);margin:37px auto 0;gap:18px}
+figure{flex:1;min-width:0;text-align:center}
+.pane{width:100%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:#f1f5f8;border:1px solid #1f355410}
+.pane img{position:absolute;left:0;top:0;max-width:none;width:200%;height:100%;object-fit:cover}
+figure+figure img{left:-100%!important}
+figcaption{margin-top:14px;color:#414d60;font-size:15px;font-weight:500}
+.hard,.showcase:has(#hard:checked) .grass{display:none}
+.showcase:has(#hard:checked) .hard{display:flex}
+.results{background:#f5f7fa}
+.data{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 24px;margin:50px auto 0;width:var(--page);font-variant-numeric:tabular-nums}
+.data div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;border-top:1px solid #d5dce6;padding:27px 0 0}
+dt{font-size:clamp(15px,1.24vw,18px);font-weight:510;color:#485369;letter-spacing:-.015em;line-height:1.3}
+dd{font-size:clamp(38px,4.6vw,64px);font-weight:620;line-height:1.1;letter-spacing:-.055em;white-space:nowrap}
+.data strong{font-weight:inherit}
+.data small{font-size:.49em;font-weight:520;letter-spacing:-.03em}
+.data div:nth-child(-n+3) small{margin-left:.1em}
+.data em{font-style:normal;font-size:.73em;margin-right:.05em}
+.foot{padding:34px 0;gap:18px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.foot a:first-child{font-weight:650;letter-spacing:-.04em;color:var(--ink);font-size:18px;margin-right:auto}
+@media(min-width:900px) and (max-height:970px){
+ .stage{width:min(100%,max(870px,calc((100svh - 375px)*2.06)))}.hero{padding-top:clamp(32px,4.7vh,48px)}
+ h1{font-size:clamp(76px,10.5vh,100px)}.lead{font-size:clamp(22px,3.1vh,28px);margin-top:12px}
+ .films{padding:6px 0 30px}.links{margin-top:22px}
+}
+@media(max-width:850px){
+ nav{gap:18px}.stage{margin:10px auto}.hero{padding-top:48px}.control{bottom:0}
+ .films{padding:16px 0 40px}.copy{max-width:570px}.line{align-items:start;flex-direction:column}
+ .pane{border-radius:12px}.views{gap:12px;margin-top:26px}.data{gap:36px 18px}
+}
+@media(max-width:675px){
+ nav{height:54px;gap:16px;font-size:13px}.brand{font-size:19px;gap:5px}.brand svg{width:29px}
+ .gh svg{display:none}.links{gap:7px;margin-top:20px}.badge{font-size:10px;line-height:30px}
+ .badge span,.badge b{padding:0 10px}.badge.contact b{font-size:13px}
+ .stage{margin:24px auto 0;padding-bottom:39px}.control{right:50%;transform:translateX(50%);padding:3px 10px;background:transparent;border:0}
+ .films{font-size:15px;gap:16px;padding:23px 0 36px}.films a+a{padding-left:16px}
+ .hero{padding-top:40px}.lead{font-size:19px;margin-top:13px;max-width:345px}
+ .views{flex-direction:column;gap:22px}.views figure{width:100%}figcaption{font-size:14px;margin-top:8px}
+ .showcase,.results{padding:54px 0}.data{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin:31px auto 0}
+ .data div{padding-top:18px;gap:6px}.data dd{font-size:clamp(33px,9vw,46px)}dt{font-size:14px}
+ .tabs span{padding:7px 17px}.line{gap:21px}.foot{font-size:13px;gap:13px;padding:24px 0}.foot a:first-child{width:100%}
+}
+@media(max-width:410px){
+ nav{gap:13px}.brand svg{display:none}.links{margin-inline:8px}.badge span,.badge b{padding-inline:8px}
+ .lead{max-width:95%;font-size:clamp(16px,4.65vw,18px)}.data dd{font-size:clamp(29px,9.2vw,37px)}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}.moving{visibility:hidden}.control{display:none}*{transition:none!important}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<nav aria-label="Main">
+ <a class="brand" href="#top">
+  <svg viewBox="0 0 42 30" aria-hidden="true"><path d="M2 24Q19 -8 37 19" fill="none" stroke="#1266dd" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="19" r="4.6" fill="#1266dd"/></svg>
+  Tennis 4D
+ </a>
+ <a href="#replay">Replay</a><a href="#performance">Performance</a>
+ <a class="gh" href="https://github.com/WhynotGit2025/Tennis4DWM">GitHub <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</nav>
+</header>
+<main>
+ <section class="hero" aria-labelledby="project">
+  <h1 id="project">Tennis <span>4D</span></h1>
+  <p class="lead">Monocular 4D reconstruction for tennis.</p>
+  <div class="links">
+   <span class="badge paper"><span>Paper</span><b>Coming soon</b></span>
+   <a class="badge" href="https://github.com/WhynotGit2025/Tennis4DWM"><span>Code</span><b>GitHub</b></a>
+   <a class="badge contact" href="mailto:meiyifan@stu.xmu.edu.cn"><span>Email</span><b>meiyifan@stu.xmu.edu.cn</b></a>
+  </div>
+  <div class="stage">
+   <img class="still" width="1920" height="934" src="media/orbit-still.webp" fetchpriority="high" alt="The reconstructed flight of a tennis ball above a hard court.">
+   <img class="moving" width="1920" height="934" src="media/orbit-motion.webp" alt="">
+   <label class="control"><input type="checkbox" id="motion" checked><i aria-hidden="true"></i>Motion</label>
+  </div>
+  <div class="films">
+   <a href="films/tennis-4d-en.mp4?v=perspective"><svg aria-hidden="true" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 6.7v8.6l6.7-4.3z" fill="currentColor"/></svg>Watch the film</a>
+   <a href="films/tennis-4d-zh.mp4?v=perspective" lang="zh-CN">中文宣传片</a>
+  </div>
+ </section>
+ <section class="showcase" id="replay" aria-labelledby="replay-title">
+  <div class="line">
+   <div>
+    <h2 id="replay-title">One rally. Two views.</h2>
+    <p class="copy">Follow the players, rackets and ball from a new angle. The 4D replay stays in sync with the original single-camera footage.</p>
+   </div>
+   <div class="tabs" role="radiogroup" aria-label="Court surface">
+    <label><input type="radio" id="grass" name="court" checked><span>Grass</span></label>
+    <label><input type="radio" id="hard" name="court"><span>Hard court</span></label>
+   </div>
+  </div>
+  <div class="views grass">
+   <figure>
+    <div class="pane">
+     <img class="still" loading="lazy" src="media/grass-still.webp" alt="Broadcast view of a rally on a grass court.">
+     <img class="moving" loading="lazy" src="media/grass-motion.webp" alt="">
+    </div>
+    <figcaption>Original video</figcaption>
+   </figure>
+   <figure>
+    <div class="pane">
+     <img class="still" loading="lazy" src="media/grass-still.webp" alt="The same rally viewed from a moving camera in 4D.">
+     <img class="moving" loading="lazy" src="media/grass-motion.webp" alt="">
+    </div>
+    <figcaption>4D replay</figcaption>
+   </figure>
+  </div>
+  <div class="views hard">
+   <figure>
+    <div class="pane">
+     <img class="still" loading="lazy" src="media/hard-still.webp" alt="Broadcast view of a rally on a hard court.">
+     <img class="moving" loading="lazy" src="media/hard-motion.webp" alt="">
+    </div>
+    <figcaption>Original video</figcaption>
+   </figure>
+   <figure>
+    <div class="pane">
+     <img class="still" loading="lazy" src="media/hard-still.webp" alt="The same rally viewed from a moving camera in 4D.">
+     <img class="moving" loading="lazy" src="media/hard-motion.webp" alt="">
+    </div>
+    <figcaption>4D replay</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="results" id="performance" aria-labelledby="perf-title">
+  <div class="line"><div>
+   <h2 id="perf-title">Performance</h2>
+   <p class="copy">One camera captures the rally. A single CPU reconstructs it.</p>
+  </div></div>
+  <dl class="data">
+   <div><dt>Bounce position accuracy</dt><dd><strong>1.33</strong> <small>cm</small></dd></div>
+   <div><dt>Ball speed accuracy</dt><dd><strong>2.28</strong> <small>km/h</small></dd></div>
+   <div><dt>Trajectory accuracy</dt><dd><strong>6.69</strong> <small>cm</small></dd></div>
+   <div><dt>Trajectory coverage</dt><dd><strong><em>&gt;</em>99.95</strong><small>%</small></dd></div>
+   <div><dt>Points within 5 cm</dt><dd><strong><em>&gt;</em>85</strong><small>%</small></dd></div>
+   <div><dt>Reconstruction time relative to rally duration</dt><dd><strong><em>≈</em>4</strong><small>×</small></dd></div>
+  </dl>
+ </section>
+</main>
+<footer class="foot"><a href="#top">Tennis 4D</a><a href="https://github.com/WhynotGit2025/Tennis4DWM">GitHub ↗</a><a href="mailto:meiyifan@stu.xmu.edu.cn">meiyifan@stu.xmu.edu.cn</a></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="189" height="29" viewBox="0 0 189 29" role="img" aria-label="Paper · COMING SOON">
+  <title>Paper · COMING SOON</title>
+  <clipPath id="edge"><rect width="189" height="29" rx="4"/></clipPath>
+  <g clip-path="url(#edge)">
+    <path fill="#41464e" d="M0 0h66v29H0z"/>
+    <path fill="#a65b00" d="M66 0h123v29H66z"/>
+  </g>
+  <g fill="white" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5">
+    <text x="33.0" y="18.7" letter-spacing="1.1">PAPER</text>
+    <text x="127.5" y="18.7" font-size="11.5" font-weight="700" letter-spacing="1">COMING SOON</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="239" height="29" viewBox="0 0 239 29" role="img" aria-label="Email · meiyifan@stu.xmu.edu.cn">
+  <title>Email · meiyifan@stu.xmu.edu.cn</title>
+  <clipPath id="edge"><rect width="239" height="29" rx="4"/></clipPath>
+  <g clip-path="url(#edge)">
+    <path fill="#41464e" d="M0 0h61v29H0z"/>
+    <path fill="#1064be" d="M61 0h178v29H61z"/>
+  </g>
+  <g fill="white" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11.5">
+    <text x="30.5" y="18.7" letter-spacing="1.1">EMAIL</text>
+    <text x="150.0" y="18.7" font-size="13" font-weight="500" letter-spacing=".1">meiyifan@stu.xmu.edu.cn</text>
+  </g>
+</svg>
