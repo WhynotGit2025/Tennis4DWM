@@ -52,18 +52,18 @@ One camera keeps capture costs low. On **a single CPU**, the model reconstructs 
 
 ## Training data
 
-We built two datasets to train our physics world model. Real matches capture variations in camera motion, lighting and occlusion. Our tennis simulation game provides the full 3D path of the ball, including the parts a single camera cannot see.
+We built two datasets to train Tennis 4D. Real match footage captures camera motion, changing light and occlusion. Our tennis simulation game provides complete 3D ball trajectories with labeled racket contacts and bounces, even when the ball leaves the camera’s view.
 
-| Source | Approximate scale | What it captures |
-| :--- | ---: | :--- |
-| Real match footage | **100,000** samples | Player movement and ball flight across broadcast views |
-| Tennis simulation game | **1 million** samples | Full 3D trajectories, racket contacts and bounces |
+| Data source | Approx. samples |
+| :--- | ---: |
+| Real match footage | **100,000** |
+| Tennis simulation game | **1 million** |
 
 ## Tennis simulator
 
 The simulator lets us change the camera while keeping the shot fixed. Each pair below shows the same instant from two viewpoints.
 
-| Court view | Racket contact |
+| Wide view | At contact |
 | :---: | :---: |
 | ![A night serve seen from the stands](assets/simulator/serve-court.jpg) | ![The same serve at contact, seen from behind the server](assets/simulator/serve-contact.jpg) |
 | ![A daytime forehand seen from the baseline](assets/simulator/forehand-player.jpg) | ![Close-up of the ball at the strings during the same forehand](assets/simulator/forehand-contact.jpg) |
